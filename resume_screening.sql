@@ -1,0 +1,6 @@
+CREATE DATABASE IF NOT EXISTS resume_screening_db;
+USE resume_screening_db;
+CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL,email VARCHAR(150) UNIQUE NOT NULL,password VARCHAR(255) NOT NULL,is_admin TINYINT(1) DEFAULT 0,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS jobs(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(150) NOT NULL,company VARCHAR(150) NOT NULL,location VARCHAR(100),required_skills TEXT NOT NULL,description TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS screenings(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT NOT NULL,job_id INT NOT NULL,resume_filename VARCHAR(255),match_score DECIMAL(5,2),matched_skills TEXT,missing_skills TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,FOREIGN KEY(job_id) REFERENCES jobs(id) ON DELETE CASCADE);
+INSERT INTO jobs(title,company,location,required_skills,description) VALUES ('Python Developer','TechSoft Solutions','Pune','Python, SQL, Flask, Git, HTML','Develop Python web applications.'),('Data Analyst','DataWorks','Mumbai','Python, SQL, Excel, Statistics','Analyze data and prepare reports.'),('Java Developer','CodeWave','Nashik','Java, SQL, Spring Boot, MySQL','Develop backend applications with Java.');
